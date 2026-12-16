@@ -2,140 +2,262 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Tracker 2027</title>
-<meta name="claude:search" content="Planner mensual de hábitos para 2027. Lista de hábitos a la izquierda y los días del mes como casillas para palomear, con la inicial del día de la semana arriba de cada número. Estilo pastel y limpio, con fuente, tamaño y colores personalizables. Se parece a un habit tracker o bullet journal.">
+<title>Hábitos 2027</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@400;600&family=Nunito:wght@400;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
---bg:#fdf5fa;--card:#ffffff;--ink:#5b4b6b;--muted:#a898b8;--line:#f0e4f4;--accent:#f5a6cf;--accent2:#b9a8f6;--glow:#f5a6cf66;--font:'Quicksand',system-ui,sans-serif;--fs:15px}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#231e2d;--card:#2e2839;--ink:#efe6f7;--muted:#a99bbd;--line:#41384f}}
-:root[data-theme="dark"]{--bg:#231e2d;--card:#2e2839;--ink:#efe6f7;--muted:#a99bbd;--line:#41384f}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#fbf6fb;--card:#fff;--ink:#4f4260;--muted:#9a8cab;--line:#eee3f2;--wk:#dccbe6;--accent:#f0a3cb;--accent2:#b3a4f2;--glow:#f0a3cb44;--ck:#e987b8;--cx:#8e9ad6;--cs:30px;--font:'Quicksand',system-ui,sans-serif;--fs:15px}
+@media(prefers-color-scheme:dark){:root{--bg:#201b29;--card:#2b2536;--ink:#efe6f7;--muted:#a99bbd;--line:#3d3549;--wk:#54485f}}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;font-family:var(--font);font-size:var(--fs);color:var(--ink);background:radial-gradient(circle at 10% 0%,#ffd9ec55,transparent 40%),radial-gradient(circle at 95% 10%,#d5ccff55,transparent 40%),radial-gradient(circle at 50% 100%,#c9f1ea44,transparent 45%),var(--bg);padding:18px}
-.wrap{max-width:1250px;margin:auto}
-.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
-.title{font:inherit;font-size:2.1em;font-weight:700;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--line);width:min(100%,380px);padding:2px 4px}
+body{margin:0;min-height:100vh;font-family:var(--font);font-size:var(--fs);color:var(--ink);background:radial-gradient(circle at 8% 0,#ffd9ec55,transparent 38%),radial-gradient(circle at 96% 8%,#d5ccff55,transparent 38%),var(--bg);padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.hidden{display:none!important}
+.wrap{max-width:1200px;margin:auto}
+button,input,select{font:inherit;color:var(--ink)}
+input,select{font-size:max(16px,1em)}
+h1{margin:0;font-size:1.25em}h1 small{color:var(--accent)}
+.bar,.top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:12px}
+.who{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.hint{color:var(--muted);font-size:.85em;margin:0}
+.btn,select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;cursor:pointer;min-height:40px;touch-action:manipulation}
+.btn:hover{border-color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.title{font-size:max(22px,1.9em);font-weight:700;background:transparent;border:0;border-bottom:2px dashed var(--line);width:min(100%,360px);padding:2px 4px}
 .title:focus{outline:none;border-color:var(--accent)}
-.nav{display:flex;gap:8px;align-items:center}
-.nav span{color:var(--muted)}
-button,select,input{font:inherit;color:var(--ink)}
-.btn,select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 13px;cursor:pointer}
-.btn:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
-.btn:focus-visible,.cell:focus-visible,select:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
-.panel{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;margin-bottom:14px}
-.panel label{display:flex;align-items:center;gap:7px;color:var(--muted)}
-input[type=color]{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer}
+.nav{display:flex;gap:8px;align-items:center;color:var(--muted)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;margin-bottom:12px}
+.panel summary{cursor:pointer;font-weight:600;min-height:28px}
+.pg{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:10px}
+.pg label{display:flex;align-items:center;gap:7px;color:var(--muted)}
+input[type=color]{width:34px;height:34px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer}
 input[type=range]{accent-color:var(--accent2)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 8px 30px var(--glow);overflow-x:auto;max-width:100%}
+.ic{min-width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;color:var(--ck)}
+.ic.on{border-color:var(--ck);box-shadow:0 0 10px var(--glow)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 6px 24px var(--glow);margin-bottom:14px}
+.sc{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{border-collapse:separate;border-spacing:0;min-width:100%}
 th,td{padding:3px 2px;text-align:center}
-th.h{position:sticky;left:0;background:var(--card);z-index:2;text-align:left;min-width:210px;padding-left:6px;color:var(--muted);font-weight:600}
-td.h{position:sticky;left:0;background:var(--card);z-index:1;text-align:left;min-width:210px;padding-right:8px}
-.hb{display:flex;align-items:center;gap:4px}
+th.h,td.h{position:sticky;left:0;z-index:2;background:var(--card);text-align:left;min-width:190px;padding-left:4px}
+th.h{color:var(--muted);font-weight:600}
+.hb{display:flex;gap:2px;align-items:center}
 .hb input{flex:1;min-width:0;border:0;border-bottom:1px solid transparent;background:transparent;padding:6px 4px}
 .hb input:hover,.hb input:focus{border-color:var(--line);outline:none}
-.del{border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;padding:4px 6px;font-size:.85em}
-.del:hover{color:var(--accent)}
-.d{min-width:32px}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;padding:8px;font-size:.8em}
+.del:hover{color:var(--ck)}
+.d{min-width:calc(var(--cs) + 6px)}
 .d .l{font-size:.75em;color:var(--muted);font-weight:700}
 .d .n{font-size:.85em;font-weight:600}
 .d.w .l{color:var(--accent2)}
-.cell{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;color:#fff;font-size:.9em;line-height:1;padding:0}
+.mon{border-left:2px solid var(--wk)}
+.b{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.cell{width:var(--cs);height:var(--cs);border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;padding:0;line-height:1;touch-action:manipulation}
 .cell:hover{border-color:var(--accent)}
-.cell.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;box-shadow:0 0 10px var(--glow);animation:pop .25s}
-@keyframes pop{50%{transform:scale(1.25)}}
-.cnt{color:var(--muted);font-size:.8em;min-width:46px;padding-left:8px}
-.add{margin-top:12px}
-.hint{color:var(--muted);font-size:.8em;margin-top:10px}
-@media(prefers-reduced-motion:reduce){.cell.on{animation:none}}
+.cell.on{color:var(--ck);border-color:var(--ck);background:color-mix(in srgb,var(--ck) 16%,transparent)}
+.cell.no{color:var(--cx);border-color:var(--cx);background:color-mix(in srgb,var(--cx) 16%,transparent)}
+.ch h2{margin:0 0 10px;font-size:1.1em}
+.cr{display:grid;grid-template-columns:minmax(90px,200px) 1fr minmax(100px,auto);gap:10px;align-items:center;padding:6px 0}
+.tr{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.tr i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.cp{color:var(--muted);font-size:.85em;white-space:nowrap}.cp b{color:var(--ink)}
+.gate{min-height:80vh;display:flex;align-items:center;justify-content:center}
+.box{width:min(100%,380px);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 6px 24px var(--glow)}
+.tabs{display:flex;gap:6px;background:var(--line);border-radius:12px;padding:4px;margin:14px 0}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px;cursor:pointer}
+.tabs .on{background:var(--card);font-weight:700}
+.fld{width:100%;margin:6px 0;border:1px solid var(--line);border-radius:12px;padding:11px 12px;background:transparent}
+.go{width:100%;margin-top:10px;border:0;border-radius:12px;padding:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#3b2f4a;font-weight:700;cursor:pointer}
+.rq{display:flex;gap:8px;align-items:center;padding:6px 0}.rq b{flex:1}
+@media(max-width:700px){:root{--cs:28px}.cr{grid-template-columns:1fr auto}.tr{grid-column:1/-1;order:3}th.h,td.h{min-width:130px}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div id="auth" class="gate"><div class="box">
+  <h1>Hábitos <small>2027</small></h1>
+  <div class="tabs"><button type="button" class="on" data-m="in">Entrar</button><button type="button" data-m="up">Solicitar acceso</button></div>
+  <form id="f">
+    <input class="fld" id="us" placeholder="Usuario" autocomplete="username" autocapitalize="none">
+    <input class="fld" id="pw" type="password" placeholder="Contraseña" autocomplete="current-password">
+    <button class="go" id="go">Entrar</button>
+  </form>
+  <p id="msg" class="hint" style="margin-top:10px"></p>
+</div></div>
+
+<div id="wait" class="gate hidden"><div class="box">
+  <h1>Solicitud en revisión</h1>
+  <p id="wmsg"></p>
+  <button class="btn" id="re">Revisar de nuevo</button> <button class="btn" id="out2">Salir</button>
+</div></div>
+
+<div id="app" class="wrap hidden">
+  <header class="bar"><h1>Hábitos <small>2027</small></h1>
+    <div class="who"><span id="st" class="hint"></span><b id="who"></b><button class="btn" id="out">Salir</button></div></header>
   <div class="top">
     <input class="title" id="title" aria-label="Nombre del mes" placeholder="Escribe el mes">
-    <div class="nav">
-      <button class="btn" id="prev" aria-label="Mes anterior">‹</button>
-      <select id="sel" aria-label="Elegir mes"></select>
-      <button class="btn" id="next" aria-label="Mes siguiente">›</button>
-      <span>2027</span>
-    </div>
+    <div class="nav"><button class="btn" id="prev" aria-label="Mes anterior">‹</button><select id="sel" aria-label="Elegir mes"></select><button class="btn" id="next" aria-label="Mes siguiente">›</button></div>
   </div>
-  <div class="panel">
+  <details class="panel"><summary>Personalizar</summary><div class="pg">
     <label>Letra <select id="font"></select></label>
-    <label>Tamaño <input type="range" id="size" min="12" max="22" step="1"></label>
-    <label>Texto <input type="color" id="ink" value="#5b4b6b"></label>
-    <label>Marca <input type="color" id="acc" value="#f5a6cf"></label>
-    <label>Brillo <input type="color" id="acc2" value="#b9a8f6"></label>
-    <label>Fondo <input type="color" id="bg" value="#fdf5fa"></label>
+    <label>Tamaño <input type="range" id="size" min="12" max="22"></label>
+    <label>Texto <input type="color" id="ink"></label>
+    <label>Marca <input type="color" id="acc"></label>
+    <label>Brillo <input type="color" id="acc2"></label>
+    <label>Fondo <input type="color" id="bg"></label>
+    <label>Palomita <input type="color" id="ck"></label>
+    <label>Cruz <input type="color" id="cx"></label>
+    <label>Icono <span id="icons" style="display:flex;gap:6px;flex-wrap:wrap"></span></label>
     <button class="btn" id="reset">Restablecer estilo</button>
-  </div>
-  <div class="card"><table id="grid"></table></div>
-  <button class="btn add" id="add">+ Agregar fila</button>
-  <p class="hint">Tus cambios se guardan solos en este navegador. La lista de hábitos es la misma en todos los meses; las palomitas son de cada mes.</p>
+  </div></details>
+  <details class="panel hidden" id="admin"><summary>Solicitudes de acceso</summary>
+    <div id="req"></div><button class="btn" id="rr">Actualizar</button></details>
+  <section class="card"><div class="sc"><table id="grid"></table></div></section>
+  <button class="btn" id="add" style="margin-bottom:14px">+ Agregar fila</button>
+  <section class="card ch"><h2 id="ctt"></h2><div id="chart"></div></section>
+  <p class="hint">Toca una casilla para palomear, vuelve a tocar para tachar y otra vez para limpiar.</p>
 </div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 <script>
-const KEY='tracker2027';
+firebase.initializeApp({apiKey:"AIzaSyAUD-GPMtENkhxx3bcwDkxeyw_LQrGQ-Tg",authDomain:"habits-ebc50.firebaseapp.com",projectId:"habits-ebc50",storageBucket:"habits-ebc50.firebasestorage.app",messagingSenderId:"249124165388",appId:"1:249124165388:web:3fd08112b4f8e5c7559b29"});
+const auth=firebase.auth(),db=firebase.firestore();
+const $=id=>document.getElementById(id);
+const ADMIN='areli',DOM='@habitos.local';
 const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const INI=['D','L','M','X','J','V','S'];
-const FUENTES={'Quicksand':"'Quicksand',system-ui,sans-serif",'Nunito':"'Nunito',system-ui,sans-serif",'Poppins':"'Poppins',system-ui,sans-serif",'Lora':"'Lora',Georgia,serif",'Playfair Display':"'Playfair Display',Georgia,serif",'Caveat':"'Caveat','Comic Sans MS',cursive",'Sistema':"system-ui,sans-serif"};
-const DEF={habits:[{id:1,n:'Tomar agua'},{id:2,n:'Ejercicio'},{id:3,n:'Leer'}],nid:4,checks:{},titles:{},month:0,style:{font:'Quicksand',size:15,ink:'',acc:'',acc2:'',bg:''}};
-let S=JSON.parse(JSON.stringify(DEF));
-try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S={...S,...p,style:{...S.style,...(p.style||{})}}}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-const $=id=>document.getElementById(id);
-const root=document.documentElement;
+const ICONS=['✓','♥','☁','★','✿','✦','🎀'];
+const FUENTES={'Quicksand':"'Quicksand',system-ui,sans-serif",'Nunito':"'Nunito',system-ui,sans-serif",'Poppins':"'Poppins',system-ui,sans-serif",'Lora':"'Lora',Georgia,serif",'Playfair Display':"'Playfair Display',Georgia,serif",'Caveat':"'Caveat',cursive",'Sistema':"system-ui,sans-serif"};
+const DV={ink:'#4f4260',acc:'#f0a3cb',acc2:'#b3a4f2',bg:'#fbf6fb',ck:'#e987b8',cx:'#8e9ad6'};
+const ERR={'auth/email-already-in-use':'Ese usuario ya existe.','auth/invalid-credential':'Usuario o contraseña incorrectos.','auth/user-not-found':'Usuario o contraseña incorrectos.','auth/wrong-password':'Usuario o contraseña incorrectos.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.'};
+const DEF=()=>({habits:[{id:1,n:'Tomar agua'},{id:2,n:'Ejercicio'},{id:3,n:'Leer'}],nid:4,checks:{},titles:{},month:0,style:{font:'Quicksand',size:15,ink:'',acc:'',acc2:'',bg:'',ck:'',cx:'',icon:'✓'}});
+let S=DEF(),UID=null,ME=null,busy=false,tm;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=k=>['auth','wait','app'].forEach(x=>$(x).classList.toggle('hidden',x!==k));
+const mark=v=>v===1?S.style.icon:v===2?'✕':'';
+const lk=()=>'trk27:'+UID;
+
+/* ---------- Acceso ---------- */
+let mode='in';
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{
+  mode=b.dataset.m;
+  document.querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));
+  $('go').textContent=mode==='in'?'Entrar':'Enviar solicitud';$('msg').textContent='';
+  $('pw').autocomplete=mode==='in'?'current-password':'new-password';
+});
+$('f').onsubmit=async e=>{
+  e.preventDefault();
+  const u=$('us').value.trim().toLowerCase(),p=$('pw').value,M=$('msg');
+  if(!/^[a-z0-9_.-]{3,20}$/.test(u)){M.textContent='El usuario lleva de 3 a 20 caracteres: letras, números, punto, guion o guion bajo.';return}
+  M.textContent='';$('go').disabled=true;busy=mode==='up';
+  try{
+    if(mode==='in')await auth.signInWithEmailAndPassword(u+DOM,p);
+    else{
+      const c=await auth.createUserWithEmailAndPassword(u+DOM,p),a=u===ADMIN;
+      await db.doc('users/'+c.user.uid).set({username:u,status:a?'approved':'pending',role:a?'admin':'user',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+      busy=false;await route(c.user);
+    }
+  }catch(err){busy=false;M.textContent=ERR[err.code]||'No se pudo completar. Revisa tu conexión.'}
+  $('go').disabled=false;
+};
+async function route(u){
+  if(!u){S=DEF();UID=null;show('auth');return}
+  UID=u.uid;
+  try{const d=await db.doc('users/'+UID).get();ME=d.exists?d.data():null}catch(e){ME=null}
+  if(ME&&ME.status==='approved'){
+    await loadData();
+    $('who').textContent='@'+ME.username;
+    $('admin').classList.toggle('hidden',ME.role!=='admin');
+    if(ME.role==='admin')loadReq();
+    applyStyle();render();show('app');return;
+  }
+  $('wmsg').textContent=!ME?'No encontramos tu solicitud. Sal e inténtalo de nuevo.':ME.status==='rejected'?'Tu solicitud no fue aceptada.':'Tu solicitud está pendiente. Areli debe aceptarla antes de que puedas entrar.';
+  show('wait');
+}
+auth.onAuthStateChanged(u=>{if(!busy)route(u)});
+$('out').onclick=$('out2').onclick=()=>auth.signOut();
+$('re').onclick=()=>route(auth.currentUser);
+
+/* ---------- Administración ---------- */
+async function loadReq(){
+  try{
+    const q=await db.collection('users').where('status','==','pending').get();
+    $('req').innerHTML=q.empty?'<p class="hint">No hay solicitudes pendientes.</p>':q.docs.map(d=>`<div class="rq"><b>@${esc(d.data().username)}</b><button class="btn" data-a="${d.id}" data-s="approved">Aceptar</button><button class="btn" data-a="${d.id}" data-s="rejected">Rechazar</button></div>`).join('');
+  }catch(e){$('req').innerHTML='<p class="hint">No se pudieron cargar las solicitudes.</p>'}
+}
+$('req').onclick=async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;b.disabled=true;
+  try{await db.doc('users/'+b.dataset.a).update({status:b.dataset.s})}catch(x){}
+  loadReq();
+};
+$('rr').onclick=loadReq;
+
+/* ---------- Datos ---------- */
+async function loadData(){
+  let r=null;
+  try{const d=await db.doc('userData/'+UID).get();if(d.exists)r=JSON.parse(d.data().json)}catch(e){}
+  if(!r){try{r=JSON.parse(localStorage.getItem(lk())||localStorage.getItem('tracker2027'))}catch(e){}}
+  const D=DEF();S=r?{...D,...r,style:{...D.style,...(r.style||{})}}:D;
+}
+function save(){
+  try{localStorage.setItem(lk(),JSON.stringify(S))}catch(e){}
+  $('st').textContent='Guardando…';clearTimeout(tm);
+  tm=setTimeout(async()=>{
+    try{await db.doc('userData/'+UID).set({json:JSON.stringify(S)});$('st').textContent='Guardado'}
+    catch(e){$('st').textContent='Sin conexión, guardado en este dispositivo'}
+  },700);
+}
+
+/* ---------- Estilo ---------- */
 function applyStyle(){
-  const st=S.style;
-  root.style.setProperty('--font',FUENTES[st.font]||FUENTES.Quicksand);
-  root.style.setProperty('--fs',st.size+'px');
-  [['ink','--ink'],['acc','--accent'],['acc2','--accent2'],['bg','--bg']].forEach(([k,v])=>{
-    if(st[k]){root.style.setProperty(v,st[k]);if(k==='acc')root.style.setProperty('--glow',st[k]+'66')}
-    else{root.style.removeProperty(v);if(k==='acc')root.style.removeProperty('--glow')}
-  });
+  const st=S.style,R=document.documentElement.style;
+  R.setProperty('--font',FUENTES[st.font]||FUENTES.Quicksand);R.setProperty('--fs',st.size+'px');
+  [['ink','--ink'],['acc','--accent'],['acc2','--accent2'],['bg','--bg'],['ck','--ck'],['cx','--cx']].forEach(([k,v])=>st[k]?R.setProperty(v,st[k]):R.removeProperty(v));
+  st.acc?R.setProperty('--glow',st.acc+'44'):R.removeProperty('--glow');
   $('font').value=st.font;$('size').value=st.size;
-  $('ink').value=st.ink||'#5b4b6b';$('acc').value=st.acc||'#f5a6cf';$('acc2').value=st.acc2||'#b9a8f6';$('bg').value=st.bg||'#fdf5fa';
+  Object.keys(DV).forEach(k=>$(k).value=st[k]||DV[k]);
+  $('icons').innerHTML=ICONS.map(i=>`<button type="button" class="ic${i===st.icon?' on':''}" data-i="${i}">${i}</button>`).join('');
 }
-function render(){
-  const m=S.month,dias=new Date(2027,m+1,0).getDate();
-  $('sel').value=m;
-  $('title').value=S.titles[m]!==undefined?S.titles[m]:MESES[m];
-  let h='<thead><tr><th class="h">Hábitos</th>';
-  for(let d=1;d<=dias;d++){const w=new Date(2027,m,d).getDay();h+=`<th class="d${w===0||w===6?' w':''}"><div class="l">${INI[w]}</div><div class="n">${d}</div></th>`}
-  h+='<th></th></tr></thead><tbody>';
-  S.habits.forEach(x=>{
-    let c=0,row='';
-    for(let d=1;d<=dias;d++){const on=S.checks[`${m}:${x.id}:${d}`];if(on)c++;row+=`<td><button class="cell${on?' on':''}" data-h="${x.id}" data-d="${d}" aria-pressed="${!!on}" aria-label="Día ${d}">${on?'✓':''}</button></td>`}
-    h+=`<tr><td class="h"><div class="hb"><input data-n="${x.id}" value="${x.n.replace(/"/g,'&quot;')}" placeholder="Nuevo hábito"><button class="del" data-del="${x.id}" aria-label="Borrar fila">✕</button></div></td>${row}<td class="cnt" id="c${x.id}">${c}/${dias}</td></tr>`;
-  });
-  $('grid').innerHTML=h+'</tbody>';
-}
-function setCount(id){
-  const m=S.month,dias=new Date(2027,m+1,0).getDate();let c=0;
-  for(let d=1;d<=dias;d++)if(S.checks[`${m}:${id}:${d}`])c++;
-  $('c'+id).textContent=c+'/'+dias;
-}
-$('sel').innerHTML=MESES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
 $('font').innerHTML=Object.keys(FUENTES).map(f=>`<option>${f}</option>`).join('');
-$('sel').onchange=e=>{S.month=+e.target.value;save();render()};
-$('prev').onclick=()=>{S.month=(S.month+11)%12;save();render()};
-$('next').onclick=()=>{S.month=(S.month+1)%12;save();render()};
-$('title').oninput=e=>{S.titles[S.month]=e.target.value;save()};
-$('add').onclick=()=>{S.habits.push({id:S.nid++,n:''});save();render();const i=document.querySelectorAll('[data-n]');i[i.length-1].focus()};
 $('font').onchange=e=>{S.style.font=e.target.value;save();applyStyle()};
 $('size').oninput=e=>{S.style.size=+e.target.value;save();applyStyle()};
-[['ink','ink'],['acc','acc'],['acc2','acc2'],['bg','bg']].forEach(([id,k])=>{$(id).oninput=e=>{S.style[k]=e.target.value;save();applyStyle()}});
-$('reset').onclick=()=>{S.style=JSON.parse(JSON.stringify(DEF.style));save();applyStyle()};
-$('grid').addEventListener('click',e=>{
+Object.keys(DV).forEach(k=>$(k).oninput=e=>{S.style[k]=e.target.value;save();applyStyle()});
+$('icons').onclick=e=>{const b=e.target.closest('[data-i]');if(!b)return;S.style.icon=b.dataset.i;save();applyStyle();render()};
+$('reset').onclick=()=>{S.style=DEF().style;save();applyStyle();render()};
+
+/* ---------- Tabla y gráfica ---------- */
+function render(){
+  const m=S.month,n=new Date(2027,m+1,0).getDate(),W=[],C=[];
+  let wk=0;
+  for(let d=1;d<=n;d++){
+    const w=new Date(2027,m,d).getDay();if(w===1&&d>1)wk++;
+    W[d]=w;C[d]=(w===1&&d>1?'mon ':'')+(wk%2?'b ':'')+(w===0||w===6?'w':'');
+  }
+  $('sel').value=m;$('title').value=S.titles[m]!==undefined?S.titles[m]:MESES[m];
+  let h='<thead><tr><th class="h">Hábitos</th>';
+  for(let d=1;d<=n;d++)h+=`<th class="d ${C[d]}"><div class="l">${INI[W[d]]}</div><div class="n">${d}</div></th>`;
+  h+='</tr></thead><tbody>';
+  S.habits.forEach(x=>{
+    h+=`<tr><td class="h"><div class="hb"><input data-n="${x.id}" value="${esc(x.n)}" placeholder="Nuevo hábito"><button class="del" data-del="${x.id}" aria-label="Borrar fila">✕</button></div></td>`;
+    for(let d=1;d<=n;d++){const v=S.checks[`${m}:${x.id}:${d}`];h+=`<td class="${C[d]}"><button class="cell${v===1?' on':v===2?' no':''}" data-h="${x.id}" data-d="${d}" aria-label="Día ${d}">${mark(v)}</button></td>`}
+    h+='</tr>';
+  });
+  $('grid').innerHTML=h+'</tbody>';chart();
+}
+function chart(){
+  const m=S.month,n=new Date(2027,m+1,0).getDate();
+  $('ctt').textContent='Apego por hábito en '+(S.titles[m]||MESES[m]);
+  $('chart').innerHTML=S.habits.map(x=>{
+    let a=0,b=0;
+    for(let d=1;d<=n;d++){const v=S.checks[`${m}:${x.id}:${d}`];if(v===1)a++;else if(v===2)b++}
+    const p=Math.round(a/n*100);
+    return `<div class="cr"><div>${esc(x.n||'Sin nombre')}</div><div class="tr"><i style="width:${p}%"></i></div><div class="cp"><b>${p}%</b> ${a}/${n}${b?' · ✕ '+b:''}</div></div>`;
+  }).join('')||'<p class="hint">Agrega un hábito para ver tu avance.</p>';
+}
+$('grid').onclick=e=>{
   const c=e.target.closest('.cell');
   if(c){
-    const k=`${S.month}:${c.dataset.h}:${c.dataset.d}`;
-    if(S.checks[k])delete S.checks[k];else S.checks[k]=1;
-    const on=!!S.checks[k];c.classList.toggle('on',on);c.textContent=on?'✓':'';c.setAttribute('aria-pressed',on);
-    setCount(c.dataset.h);save();return;
+    const k=`${S.month}:${c.dataset.h}:${c.dataset.d}`,v=((S.checks[k]||0)+1)%3;
+    if(v)S.checks[k]=v;else delete S.checks[k];
+    c.className='cell'+(v===1?' on':v===2?' no':'');c.textContent=mark(v);save();chart();return;
   }
   const b=e.target.closest('[data-del]');
   if(b){
@@ -144,11 +266,16 @@ $('grid').addEventListener('click',e=>{
     Object.keys(S.checks).forEach(k=>{if(k.split(':')[1]==id)delete S.checks[k]});
     save();render();
   }
-});
-$('grid').addEventListener('input',e=>{
-  if(e.target.dataset.n){const x=S.habits.find(h=>h.id==e.target.dataset.n);if(x){x.n=e.target.value;save()}}
-});
-applyStyle();render();
+};
+$('grid').oninput=e=>{
+  if(e.target.dataset.n){const x=S.habits.find(h=>h.id==e.target.dataset.n);if(x){x.n=e.target.value;save();chart()}}
+};
+$('sel').innerHTML=MESES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('sel').onchange=e=>{S.month=+e.target.value;save();render()};
+$('prev').onclick=()=>{S.month=(S.month+11)%12;save();render()};
+$('next').onclick=()=>{S.month=(S.month+1)%12;save();render()};
+$('title').oninput=e=>{S.titles[S.month]=e.target.value;save();chart()};
+$('add').onclick=()=>{S.habits.push({id:S.nid++,n:''});save();render();const i=document.querySelectorAll('[data-n]');i[i.length-1].focus()};
 </script>
 </body>
 </html>
