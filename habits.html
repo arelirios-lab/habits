@@ -132,7 +132,7 @@ const INI=['D','L','M','X','J','V','S'];
 const ICONS=['✓','♥','☁','★','✿','✦','🎀'];
 const FUENTES={'Quicksand':"'Quicksand',system-ui,sans-serif",'Nunito':"'Nunito',system-ui,sans-serif",'Poppins':"'Poppins',system-ui,sans-serif",'Lora':"'Lora',Georgia,serif",'Playfair Display':"'Playfair Display',Georgia,serif",'Caveat':"'Caveat',cursive",'Sistema':"system-ui,sans-serif"};
 const DV={ink:'#4f4260',acc:'#f0a3cb',acc2:'#b3a4f2',bg:'#fbf6fb',ck:'#e987b8',cx:'#8e9ad6'};
-const ERR={'auth/email-already-in-use':'Ese usuario ya existe.','auth/invalid-credential':'Usuario o contraseña incorrectos.','auth/user-not-found':'Usuario o contraseña incorrectos.','auth/wrong-password':'Usuario o contraseña incorrectos.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.'};
+const ERR={'auth/email-already-in-use':'Ese usuario ya existe.','auth/invalid-credential':'Usuario o contraseña incorrectos.','auth/user-not-found':'Usuario o contraseña incorrectos.','auth/wrong-password':'Usuario o contraseña incorrectos.','auth/weak-password':'La contraseña debe tener al menos 6 caracteres.','auth/operation-not-allowed':'Falta activar Correo/contraseña en Firebase → Authentication → Método de acceso.','auth/unauthorized-domain':'Este dominio no está autorizado en Firebase → Authentication → Configuración → Dominios autorizados.','auth/network-request-failed':'No hay conexión con Firebase.','auth/invalid-api-key':'La clave de API no es válida.','permission-denied':'Firestore rechazó la operación: revisa que publicaste las reglas.'};
 const DEF=()=>({habits:[{id:1,n:'Tomar agua'},{id:2,n:'Ejercicio'},{id:3,n:'Leer'}],nid:4,checks:{},titles:{},month:0,style:{font:'Quicksand',size:15,ink:'',acc:'',acc2:'',bg:'',ck:'',cx:'',icon:'✓'}});
 let S=DEF(),UID=null,ME=null,busy=false,tm;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -153,20 +153,30 @@ $('f').onsubmit=async e=>{
   const u=$('us').value.trim().toLowerCase(),p=$('pw').value,M=$('msg');
   if(!/^[a-z0-9_.-]{3,20}$/.test(u)){M.textContent='El usuario lleva de 3 a 20 caracteres: letras, números, punto, guion o guion bajo.';return}
   M.textContent='';$('go').disabled=true;busy=mode==='up';
+  const reg=async()=>{
+    busy=true;
+    const c=await auth.createUserWithEmailAndPassword(u+DOM,p),a=u===ADMIN;
+    await db.doc('users/'+c.user.uid).set({username:u,status:a?'approved':'pending',role:a?'admin':'user',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+    busy=false;await route(c.user);
+  };
   try{
-    if(mode==='in')await auth.signInWithEmailAndPassword(u+DOM,p);
-    else{
-      const c=await auth.createUserWithEmailAndPassword(u+DOM,p),a=u===ADMIN;
-      await db.doc('users/'+c.user.uid).set({username:u,status:a?'approved':'pending',role:a?'admin':'user',createdAt:firebase.firestore.FieldValue.serverTimestamp()});
-      busy=false;await route(c.user);
+    if(mode==='up')await reg();
+    else try{await auth.signInWithEmailAndPassword(u+DOM,p)}
+    catch(err){
+      if(u===ADMIN&&p==='arbol2027'&&['auth/user-not-found','auth/invalid-credential'].includes(err.code)){
+        try{await reg()}catch(e2){throw e2.code==='auth/email-already-in-use'?err:e2}
+      }else throw err;
     }
-  }catch(err){busy=false;M.textContent=ERR[err.code]||'No se pudo completar. Revisa tu conexión.'}
+  }catch(err){busy=false;M.textContent=(ERR[err.code]||'No se pudo completar.')+' ['+(err.code||err.message)+']'}
   $('go').disabled=false;
 };
 async function route(u){
   if(!u){S=DEF();UID=null;show('auth');return}
   UID=u.uid;
   try{const d=await db.doc('users/'+UID).get();ME=d.exists?d.data():null}catch(e){ME=null}
+  if(!ME&&u.email===ADMIN+DOM){
+    try{await db.doc('users/'+UID).set({username:ADMIN,status:'approved',role:'admin',createdAt:firebase.firestore.FieldValue.serverTimestamp()});ME={username:ADMIN,status:'approved',role:'admin'}}catch(e){}
+  }
   if(ME&&ME.status==='approved'){
     await loadData();
     $('who').textContent='@'+ME.username;
