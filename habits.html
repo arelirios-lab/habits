@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tracker 2027</title>
+<meta name="claude:search" content="Planner mensual de hábitos para 2027. Lista de hábitos a la izquierda y los días del mes como casillas para palomear, con la inicial del día de la semana arriba de cada número. Estilo pastel y limpio, con fuente, tamaño y colores personalizables. Se parece a un habit tracker o bullet journal.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Lora:wght@400;600&family=Nunito:wght@400;700&family=Playfair+Display:wght@500;700&family=Poppins:wght@400;600&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fdf5fa;--card:#ffffff;--ink:#5b4b6b;--muted:#a898b8;--line:#f0e4f4;--accent:#f5a6cf;--accent2:#b9a8f6;--glow:#f5a6cf66;--font:'Quicksand',system-ui,sans-serif;--fs:15px}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#231e2d;--card:#2e2839;--ink:#efe6f7;--muted:#a99bbd;--line:#41384f}}
+:root[data-theme="dark"]{--bg:#231e2d;--card:#2e2839;--ink:#efe6f7;--muted:#a99bbd;--line:#41384f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:var(--font);font-size:var(--fs);color:var(--ink);background:radial-gradient(circle at 10% 0%,#ffd9ec55,transparent 40%),radial-gradient(circle at 95% 10%,#d5ccff55,transparent 40%),radial-gradient(circle at 50% 100%,#c9f1ea44,transparent 45%),var(--bg);padding:18px}
+.wrap{max-width:1250px;margin:auto}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.title{font:inherit;font-size:2.1em;font-weight:700;color:var(--ink);background:transparent;border:0;border-bottom:2px dashed var(--line);width:min(100%,380px);padding:2px 4px}
+.title:focus{outline:none;border-color:var(--accent)}
+.nav{display:flex;gap:8px;align-items:center}
+.nav span{color:var(--muted)}
+button,select,input{font:inherit;color:var(--ink)}
+.btn,select{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 13px;cursor:pointer}
+.btn:hover{border-color:var(--accent);box-shadow:0 0 12px var(--glow)}
+.btn:focus-visible,.cell:focus-visible,select:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.panel{display:flex;flex-wrap:wrap;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;margin-bottom:14px}
+.panel label{display:flex;align-items:center;gap:7px;color:var(--muted)}
+input[type=color]{width:30px;height:30px;padding:0;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer}
+input[type=range]{accent-color:var(--accent2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 8px 30px var(--glow);overflow-x:auto;max-width:100%}
+table{border-collapse:separate;border-spacing:0;min-width:100%}
+th,td{padding:3px 2px;text-align:center}
+th.h{position:sticky;left:0;background:var(--card);z-index:2;text-align:left;min-width:210px;padding-left:6px;color:var(--muted);font-weight:600}
+td.h{position:sticky;left:0;background:var(--card);z-index:1;text-align:left;min-width:210px;padding-right:8px}
+.hb{display:flex;align-items:center;gap:4px}
+.hb input{flex:1;min-width:0;border:0;border-bottom:1px solid transparent;background:transparent;padding:6px 4px}
+.hb input:hover,.hb input:focus{border-color:var(--line);outline:none}
+.del{border:0;background:none;color:var(--muted);cursor:pointer;border-radius:8px;padding:4px 6px;font-size:.85em}
+.del:hover{color:var(--accent)}
+.d{min-width:32px}
+.d .l{font-size:.75em;color:var(--muted);font-weight:700}
+.d .n{font-size:.85em;font-weight:600}
+.d.w .l{color:var(--accent2)}
+.cell{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:transparent;cursor:pointer;color:#fff;font-size:.9em;line-height:1;padding:0}
+.cell:hover{border-color:var(--accent)}
+.cell.on{background:linear-gradient(135deg,var(--accent),var(--accent2));border-color:transparent;box-shadow:0 0 10px var(--glow);animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.cnt{color:var(--muted);font-size:.8em;min-width:46px;padding-left:8px}
+.add{margin-top:12px}
+.hint{color:var(--muted);font-size:.8em;margin-top:10px}
+@media(prefers-reduced-motion:reduce){.cell.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <input class="title" id="title" aria-label="Nombre del mes" placeholder="Escribe el mes">
+    <div class="nav">
+      <button class="btn" id="prev" aria-label="Mes anterior">‹</button>
+      <select id="sel" aria-label="Elegir mes"></select>
+      <button class="btn" id="next" aria-label="Mes siguiente">›</button>
+      <span>2027</span>
+    </div>
+  </div>
+  <div class="panel">
+    <label>Letra <select id="font"></select></label>
+    <label>Tamaño <input type="range" id="size" min="12" max="22" step="1"></label>
+    <label>Texto <input type="color" id="ink" value="#5b4b6b"></label>
+    <label>Marca <input type="color" id="acc" value="#f5a6cf"></label>
+    <label>Brillo <input type="color" id="acc2" value="#b9a8f6"></label>
+    <label>Fondo <input type="color" id="bg" value="#fdf5fa"></label>
+    <button class="btn" id="reset">Restablecer estilo</button>
+  </div>
+  <div class="card"><table id="grid"></table></div>
+  <button class="btn add" id="add">+ Agregar fila</button>
+  <p class="hint">Tus cambios se guardan solos en este navegador. La lista de hábitos es la misma en todos los meses; las palomitas son de cada mes.</p>
+</div>
+<script>
+const KEY='tracker2027';
+const MESES=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const INI=['D','L','M','X','J','V','S'];
+const FUENTES={'Quicksand':"'Quicksand',system-ui,sans-serif",'Nunito':"'Nunito',system-ui,sans-serif",'Poppins':"'Poppins',system-ui,sans-serif",'Lora':"'Lora',Georgia,serif",'Playfair Display':"'Playfair Display',Georgia,serif",'Caveat':"'Caveat','Comic Sans MS',cursive",'Sistema':"system-ui,sans-serif"};
+const DEF={habits:[{id:1,n:'Tomar agua'},{id:2,n:'Ejercicio'},{id:3,n:'Leer'}],nid:4,checks:{},titles:{},month:0,style:{font:'Quicksand',size:15,ink:'',acc:'',acc2:'',bg:''}};
+let S=JSON.parse(JSON.stringify(DEF));
+try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);S={...S,...p,style:{...S.style,...(p.style||{})}}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+function applyStyle(){
+  const st=S.style;
+  root.style.setProperty('--font',FUENTES[st.font]||FUENTES.Quicksand);
+  root.style.setProperty('--fs',st.size+'px');
+  [['ink','--ink'],['acc','--accent'],['acc2','--accent2'],['bg','--bg']].forEach(([k,v])=>{
+    if(st[k]){root.style.setProperty(v,st[k]);if(k==='acc')root.style.setProperty('--glow',st[k]+'66')}
+    else{root.style.removeProperty(v);if(k==='acc')root.style.removeProperty('--glow')}
+  });
+  $('font').value=st.font;$('size').value=st.size;
+  $('ink').value=st.ink||'#5b4b6b';$('acc').value=st.acc||'#f5a6cf';$('acc2').value=st.acc2||'#b9a8f6';$('bg').value=st.bg||'#fdf5fa';
+}
+function render(){
+  const m=S.month,dias=new Date(2027,m+1,0).getDate();
+  $('sel').value=m;
+  $('title').value=S.titles[m]!==undefined?S.titles[m]:MESES[m];
+  let h='<thead><tr><th class="h">Hábitos</th>';
+  for(let d=1;d<=dias;d++){const w=new Date(2027,m,d).getDay();h+=`<th class="d${w===0||w===6?' w':''}"><div class="l">${INI[w]}</div><div class="n">${d}</div></th>`}
+  h+='<th></th></tr></thead><tbody>';
+  S.habits.forEach(x=>{
+    let c=0,row='';
+    for(let d=1;d<=dias;d++){const on=S.checks[`${m}:${x.id}:${d}`];if(on)c++;row+=`<td><button class="cell${on?' on':''}" data-h="${x.id}" data-d="${d}" aria-pressed="${!!on}" aria-label="Día ${d}">${on?'✓':''}</button></td>`}
+    h+=`<tr><td class="h"><div class="hb"><input data-n="${x.id}" value="${x.n.replace(/"/g,'&quot;')}" placeholder="Nuevo hábito"><button class="del" data-del="${x.id}" aria-label="Borrar fila">✕</button></div></td>${row}<td class="cnt" id="c${x.id}">${c}/${dias}</td></tr>`;
+  });
+  $('grid').innerHTML=h+'</tbody>';
+}
+function setCount(id){
+  const m=S.month,dias=new Date(2027,m+1,0).getDate();let c=0;
+  for(let d=1;d<=dias;d++)if(S.checks[`${m}:${id}:${d}`])c++;
+  $('c'+id).textContent=c+'/'+dias;
+}
+$('sel').innerHTML=MESES.map((n,i)=>`<option value="${i}">${n}</option>`).join('');
+$('font').innerHTML=Object.keys(FUENTES).map(f=>`<option>${f}</option>`).join('');
+$('sel').onchange=e=>{S.month=+e.target.value;save();render()};
+$('prev').onclick=()=>{S.month=(S.month+11)%12;save();render()};
+$('next').onclick=()=>{S.month=(S.month+1)%12;save();render()};
+$('title').oninput=e=>{S.titles[S.month]=e.target.value;save()};
+$('add').onclick=()=>{S.habits.push({id:S.nid++,n:''});save();render();const i=document.querySelectorAll('[data-n]');i[i.length-1].focus()};
+$('font').onchange=e=>{S.style.font=e.target.value;save();applyStyle()};
+$('size').oninput=e=>{S.style.size=+e.target.value;save();applyStyle()};
+[['ink','ink'],['acc','acc'],['acc2','acc2'],['bg','bg']].forEach(([id,k])=>{$(id).oninput=e=>{S.style[k]=e.target.value;save();applyStyle()}});
+$('reset').onclick=()=>{S.style=JSON.parse(JSON.stringify(DEF.style));save();applyStyle()};
+$('grid').addEventListener('click',e=>{
+  const c=e.target.closest('.cell');
+  if(c){
+    const k=`${S.month}:${c.dataset.h}:${c.dataset.d}`;
+    if(S.checks[k])delete S.checks[k];else S.checks[k]=1;
+    const on=!!S.checks[k];c.classList.toggle('on',on);c.textContent=on?'✓':'';c.setAttribute('aria-pressed',on);
+    setCount(c.dataset.h);save();return;
+  }
+  const b=e.target.closest('[data-del]');
+  if(b){
+    if(!b.dataset.arm){b.dataset.arm=1;b.textContent='¿Borrar?';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='✕'}},2500);return}
+    const id=+b.dataset.del;S.habits=S.habits.filter(x=>x.id!==id);
+    Object.keys(S.checks).forEach(k=>{if(k.split(':')[1]==id)delete S.checks[k]});
+    save();render();
+  }
+});
+$('grid').addEventListener('input',e=>{
+  if(e.target.dataset.n){const x=S.habits.find(h=>h.id==e.target.dataset.n);if(x){x.n=e.target.value;save()}}
+});
+applyStyle();render();
+</script>
+</body>
+</html>
