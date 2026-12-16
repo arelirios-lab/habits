@@ -108,6 +108,11 @@ th.h{color:var(--muted);font-weight:600}
   </div></details>
   <details class="panel hidden" id="admin"><summary>Solicitudes de acceso</summary>
     <div id="req"></div><button class="btn" id="rr">Actualizar</button></details>
+  <details class="panel"><summary>Cambiar contraseña</summary><div class="pg">
+    <input class="fld" id="op" type="password" placeholder="Contraseña actual" autocomplete="current-password" style="max-width:220px">
+    <input class="fld" id="np" type="password" placeholder="Contraseña nueva" autocomplete="new-password" style="max-width:220px">
+    <button class="btn" id="cp">Cambiar</button><span id="pm" class="hint"></span>
+  </div></details>
   <section class="card"><div class="sc"><table id="grid"></table></div></section>
   <button class="btn" id="add" style="margin-bottom:14px">+ Agregar fila</button>
   <section class="card ch"><h2 id="ctt"></h2><div id="chart"></div></section>
@@ -275,6 +280,16 @@ $('sel').onchange=e=>{S.month=+e.target.value;save();render()};
 $('prev').onclick=()=>{S.month=(S.month+11)%12;save();render()};
 $('next').onclick=()=>{S.month=(S.month+1)%12;save();render()};
 $('title').oninput=e=>{S.titles[S.month]=e.target.value;save();chart()};
+$('cp').onclick=async()=>{
+  const o=$('op').value,n=$('np').value,M=$('pm');
+  if(n.length<6){M.textContent='La nueva contraseña necesita al menos 6 caracteres.';return}
+  try{
+    const u=auth.currentUser;
+    await u.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(u.email,o));
+    await u.updatePassword(n);
+    M.textContent='Contraseña actualizada.';$('op').value=$('np').value='';
+  }catch(e){M.textContent=ERR[e.code]||'No se pudo cambiar. Revisa la contraseña actual.'}
+};
 $('add').onclick=()=>{S.habits.push({id:S.nid++,n:''});save();render();const i=document.querySelectorAll('[data-n]');i[i.length-1].focus()};
 </script>
 </body>
